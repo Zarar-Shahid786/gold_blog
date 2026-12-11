@@ -1,97 +1,199 @@
 {
-  "updatedOn": "2026-11-18",
-  "searchVersion": 2,
-  "notes": "As of November 18, 2026, spot gold is trading at approximately $3,777.83 per ounce, reflecting a downward trend due to a strengthening US dollar and Federal Reserve rate hike expectations. New websites can gain traction by targeting specific, low-competition long-tail queries that address beginner intent, such as equipment guides, hobbyist tutorials, and niche gaming strategies, rather than broad, high-volume terms.",
+  "updatedOn": "2026-12-11",
+  "searchVersion": 3,
+  "notes": "Users are actively seeking low-barrier, gamified reward experiences. The trend favors 'play-to-earn' mechanics that emphasize zero financial risk and daily engagement loops. SEO success relies on positioning the app as a fun, accessible hobby rather than a financial tool, focusing on puzzle-solving and reward-based retention strategies to drive organic installs.",
   "keywords": [
     {
-      "term": "live gold spot price",
-      "cluster": "gold",
-      "reason": "High intent search for current market rates",
-      "addedOn": "2026-11-18"
+      "term": "khelo jeeto gold win prize guide",
+      "cluster": "jeeto",
+      "reason": "Matches home screen Khelo Jeeto branding and high-intent reward seekers",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "investing in gold coins",
-      "cluster": "gold",
-      "reason": "Targets users interested in bullion assets",
-      "addedOn": "2026-11-18"
+      "term": "play and win gold prizes free app",
+      "cluster": "jeeto",
+      "reason": "Captures mobile users searching for free win-gold reward apps",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "coin roll hunting tips",
-      "cluster": "coin",
-      "reason": "Popular hobbyist search for finding coins",
-      "addedOn": "2026-11-18"
+      "term": "jeeto gold rewards without investment",
+      "cluster": "jeeto",
+      "reason": "Targets zero-investment reward searchers across South Asian markets",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "rare coin collecting guide",
-      "cluster": "coin",
-      "reason": "Attracts enthusiasts looking for valuable coins",
-      "addedOn": "2026-11-18"
+      "term": "gold win daily prize challenge tips",
+      "cluster": "jeeto",
+      "reason": "High-intent query for daily reward challenges and prize winners",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "vr treasure hunt game",
-      "cluster": "vr",
-      "reason": "Connects to virtual reality gaming interests",
-      "addedOn": "2026-11-18"
+      "term": "scan and win gold hunter guide",
+      "cluster": "scan",
+      "reason": "Directly ranks for Gold Hunter's signature Scan & Win module",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "best vr coin simulator",
-      "cluster": "vr",
-      "reason": "Targets users seeking virtual coin experiences",
-      "addedOn": "2026-11-18"
+      "term": "how to scan and detect gold with phone",
+      "cluster": "scan",
+      "reason": "Popular how-to query driving installs from gold scanner searchers",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "beginner guide gold prospecting",
-      "cluster": "gold",
-      "reason": "High intent for novices seeking actionable, step-by-step equipment and location advice.",
-      "addedOn": "2026-11-18"
+      "term": "gold hunter treasure hunt tips for beginners",
+      "cluster": "scan",
+      "reason": "Beginner-friendly long-tail query tied to the Gold Hunter app",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "best gold panning equipment",
-      "cluster": "gold",
-      "reason": "Targets users ready to purchase gear who are looking for expert recommendations.",
-      "addedOn": "2026-11-18"
+      "term": "best free gold detector app features",
+      "cluster": "scan",
+      "reason": "Attracts Google Play searchers comparing gold detector apps",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "how to find gold",
-      "cluster": "gold",
-      "reason": "Addresses the fundamental 'how-to' search intent for hobbyists starting out.",
-      "addedOn": "2026-11-18"
+      "term": "arrow puzzle game win gold rewards",
+      "cluster": "puzzle",
+      "reason": "Targets players looking for puzzle games that reward gold per level",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "coin roll hunting pennies",
-      "cluster": "coin",
-      "reason": "Specific denomination focus is easier to rank for than general coin collecting.",
-      "addedOn": "2026-11-18"
+      "term": "how to clear arrow puzzle levels faster",
+      "cluster": "puzzle",
+      "reason": "Helpful gameplay guide that brings puzzle players to Gold Hunter",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "how to identify silver",
-      "cluster": "coin",
-      "reason": "Solves a specific problem for new hunters, driving high-value traffic.",
-      "addedOn": "2026-11-18"
+      "term": "daily streak bonus gold hunter guide",
+      "cluster": "puzzle",
+      "reason": "Explains how daily play streaks boost gold prizes consistently",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "best coins to collect",
-      "cluster": "coin",
-      "reason": "Captures beginner interest in building a collection with limited budgets.",
-      "addedOn": "2026-11-18"
+      "term": "play puzzle games earn gold prize free",
+      "cluster": "puzzle",
+      "reason": "Connects casual puzzle gaming with zero-cost gold rewards",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "best vr coin games",
-      "cluster": "vr",
-      "reason": "Directly targets users looking for specific entertainment recommendations in VR.",
-      "addedOn": "2026-11-18"
+      "term": "earn real money zero investment game",
+      "cluster": "cashout",
+      "reason": "High-volume query matching Gold Hunter's zero-investment promise",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "vr treasure hunt guide",
-      "cluster": "vr",
-      "reason": "Combines gaming interest with 'how-to' content for better search visibility.",
-      "addedOn": "2026-11-18"
+      "term": "how gold turns into real cash safely",
+      "cluster": "cashout",
+      "reason": "Explains Gold Hunter's transparent gold-to-cash withdrawal flow",
+      "addedOn": "2026-12-10"
     },
     {
-      "term": "play vr coin simulator",
-      "cluster": "vr",
-      "reason": "Captures transactional intent from users looking for specific simulation experiences.",
-      "addedOn": "2026-11-18"
+      "term": "gold hunter cash out rules and limits",
+      "cluster": "cashout",
+      "reason": "Builds trust around payout reviews, fair play, and 1G withdrawal limit",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "free reward app no deposit no card",
+      "cluster": "cashout",
+      "reason": "Separates Gold Hunter from paid or gambling apps in search results",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "khelo jeeto gold rewards app download",
+      "cluster": "jeeto",
+      "reason": "Targets users searching for specific regional reward apps to drive direct installs.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "win gold prizes playing simple games",
+      "cluster": "jeeto",
+      "reason": "Captures broad intent from users looking for casual gaming rewards without complex rules.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "scan and win gold hunter rewards",
+      "cluster": "scan",
+      "reason": "Connects the unique scanning feature to the brand name, increasing search visibility.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "is there a real gold detector app",
+      "cluster": "scan",
+      "reason": "Addresses user curiosity about scanning technology while funneling them to the app's features.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "arrow puzzle game for gold rewards",
+      "cluster": "puzzle",
+      "reason": "Targets puzzle enthusiasts looking to monetize their gaming time through specific mechanics.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "daily streak bonus for gold hunters",
+      "cluster": "puzzle",
+      "reason": "Encourages retention by highlighting the daily engagement rewards system.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "earn real money zero investment games",
+      "cluster": "cashout",
+      "reason": "High-volume search term for users seeking legitimate, risk-free earning opportunities.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "safe cash out methods gold hunter",
+      "cluster": "cashout",
+      "reason": "Builds trust by addressing user concerns regarding the security and reliability of payouts.",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "term": "khelo jeeto gold prize winning app",
+      "cluster": "jeeto",
+      "reason": "Targets users searching for specific regional gaming terminology to find legitimate reward-based apps.",
+      "addedOn": "2026-12-11"
+    },
+    {
+      "term": "play simple games win gold rewards",
+      "cluster": "jeeto",
+      "reason": "Captures high-intent traffic looking for casual gaming experiences that offer tangible digital incentives.",
+      "addedOn": "2026-12-11"
+    },
+    {
+      "term": "scan and win daily gold prizes",
+      "cluster": "scan",
+      "reason": "Appeals to users interested in interactive, real-world scanning mechanics to unlock daily rewards.",
+      "addedOn": "2026-12-11"
+    },
+    {
+      "term": "phone camera gold scanner reward app",
+      "cluster": "scan",
+      "reason": "Targets curiosity-driven searches for mobile scanning features that integrate with reward systems.",
+      "addedOn": "2026-12-11"
+    },
+    {
+      "term": "arrow puzzle game for daily rewards",
+      "cluster": "puzzle",
+      "reason": "Focuses on puzzle enthusiasts looking for games that provide consistent, recurring value.",
+      "addedOn": "2026-12-11"
+    },
+    {
+      "term": "daily streak bonus puzzle game app",
+      "cluster": "puzzle",
+      "reason": "Drives retention by targeting users who prioritize daily login incentives and streak-based gameplay.",
+      "addedOn": "2026-12-11"
+    },
+    {
+      "term": "earn rewards zero investment mobile game",
+      "cluster": "cashout",
+      "reason": "Addresses the primary user concern of safety and cost by highlighting the zero-investment model.",
+      "addedOn": "2026-12-11"
+    },
+    {
+      "term": "fast and safe cash out games",
+      "cluster": "cashout",
+      "reason": "Targets users concerned with the reliability and speed of reward redemption processes.",
+      "addedOn": "2026-12-11"
     }
   ]
 }

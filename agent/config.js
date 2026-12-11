@@ -2,6 +2,65 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+export const SUPPORTED_LANGUAGES = [
+  {
+    code: "en",
+    name: "English",
+    script: "Latin",
+    huntPhrase: "how to hunt gold",
+    brandTerms: "Gold Hunter, Khelo Jeeto, Scan & Win, Arrow Puzzle, Gold Win, Prize, Cash Out"
+  },
+  {
+    code: "ur",
+    name: "Urdu",
+    script: "Urdu (Arabic/Nastaliq script)",
+    huntPhrase: "گولڈ ہنٹ کیسے کریں",
+    brandTerms: "کھیلو جیتو، گولڈ ہنٹر، اسکین اینڈ وِن، ایرو پزل، انعام، کیش آؤٹ، Gold Hunter"
+  },
+  {
+    code: "hi",
+    name: "Hindi",
+    script: "Devanagari",
+    huntPhrase: "गोल्ड हंट कैसे करें",
+    brandTerms: "खेलो जीतो, गोल्ड हंटर, स्कैन एंड विन, ऐरो पज़ल, इनाम, कैश आउट, Gold Hunter"
+  },
+  {
+    code: "ta",
+    name: "Tamil",
+    script: "Tamil",
+    huntPhrase: "தங்கம் வேட்டையாடுவது எப்படி",
+    brandTerms: "கோல்ட் ஹண்டர், ஸ்கேன் செய்து வெல்லுங்கள், புதிர் விளையாட்டு, பரிசு, பணம் எடுப்பு, Gold Hunter"
+  },
+  {
+    code: "gu",
+    name: "Gujarati",
+    script: "Gujarati",
+    huntPhrase: "ગોલ્ડ હંટ કેવી રીતે કરવું",
+    brandTerms: "રમો જીતો, ગોલ્ડ હંટર, સ્કેન એન્ડ વિન, એરો પઝલ, ઈનામ, કેશ આઉટ, Gold Hunter"
+  },
+  {
+    code: "pa",
+    name: "Punjabi",
+    script: "Gurmukhi",
+    huntPhrase: "ਗੋਲਡ ਹੰਟ ਕਿਵੇਂ ਕਰੀਏ",
+    brandTerms: "ਖੇਡੋ ਜਿੱਤੋ, ਗੋਲਡ ਹੰਟਰ, ਸਕੈਨ ਤੇ ਜਿੱਤੋ, ਐਰੋ ਪਜ਼ਲ, ਇਨਾਮ, ਕੈਸ਼ ਆਊਟ, Gold Hunter"
+  },
+  {
+    code: "bn",
+    name: "Bengali",
+    script: "Bengali",
+    huntPhrase: "গোল্ড হান্ট কীভাবে করবেন",
+    brandTerms: "খেলো জেতো, গোল্ড হান্টার, স্ক্যান অ্যান্ড উইন, অ্যারো পাজল, পুরস্কার, ক্যাশ আউট, Gold Hunter"
+  },
+  {
+    code: "ar",
+    name: "Arabic",
+    script: "Arabic script",
+    huntPhrase: "كيفية البحث عن الذهب",
+    brandTerms: "العب واربح، صائد الذهب، امسح واربح، ألغاز الأسهم، جائزة، سحب الأرباح، Gold Hunter"
+  }
+];
+
 export function loadConfig() {
   const port = process.env.PORT || 5000;
   const startHour = integer("POST_START_HOUR", 9, 0, 23);
@@ -13,9 +72,10 @@ export function loadConfig() {
   return {
     apiBase: (process.env.AGENT_API_BASE || `http://127.0.0.1:${port}`).replace(/\/$/, ""),
     timezone: process.env.AGENT_TIMEZONE || "Asia/Karachi",
-    blogsPerDay: integer("BLOGS_PER_DAY", 1, 1, 12),
+    blogsPerDay: integer("BLOGS_PER_DAY", 2, 1, 12),
     startHour,
     endHour,
+    languages: SUPPORTED_LANGUAGES,
     apiKey: (process.env.GEMINI_API_KEY || "").trim(),
     geminiBaseUrl: (process.env.GEMINI_BASE_URL || "http://86.48.3.185:3001/v1").replace(/\/$/, ""),
     model: (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim()

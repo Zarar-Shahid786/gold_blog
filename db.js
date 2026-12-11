@@ -47,42 +47,49 @@ export const initDB = async () => {
         readTime VARCHAR(50) DEFAULT '5 min read',
         date VARCHAR(50) DEFAULT '',
         category VARCHAR(100) DEFAULT 'Trending',
+        lang VARCHAR(10) NOT NULL DEFAULT 'en',
         tags JSON,
         image LONGTEXT,
         content LONGTEXT,
-        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_blogs_lang (lang)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `;
     await db.query(createTableQuery);
+
+    // Ensure 'lang' column exists on pre-existing tables
+    const [langCols] = await db.query("SHOW COLUMNS FROM blogs LIKE 'lang'");
+    if (langCols.length === 0) {
+      await db.query(
+        "ALTER TABLE blogs ADD COLUMN lang VARCHAR(10) NOT NULL DEFAULT 'en' AFTER category, ADD INDEX idx_blogs_lang (lang)"
+      );
+    }
 
     // 3. Seed initial blog data if table is empty
     const [rows] = await db.query("SELECT COUNT(*) as count FROM blogs");
     if (rows[0].count === 0) {
       const seedBlog = {
-        title: "How Treasure Hunting Changed My Life",
-        subtitle: "A true story lorum ipsum",
-        readTime: "5 min read",
-        date: "May 12, 2024",
+        title: "Khelo Jeeto Gold Hunter: Scan & Win Real Rewards",
+        subtitle: "How to play arrow puzzle games, scan to win gold, and earn real cash with zero investment.",
+        readTime: "4 min read",
+        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
         category: "Trending",
-        tags: JSON.stringify(["All", "Trending"]),
-        image: "https://images.unsplash.com/photo-1610375461246-83df859d849d?q=80&w=1200&auto=format&fit=crop",
-        // Content supports HTML or array of paragraphs
-        content: JSON.stringify([
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-          "Gold travels along the path of least resistance until heavy obstacles catch it. Bedrock cracks, tree roots, and large boulders in natural gold streams act as natural sluice boxes.",
-          "Always inspect gravel pockets that sit directly atop solid slate or bedrock surfaces."
-        ])
+        lang: "en",
+        tags: JSON.stringify(["All", "Trending", "Gold Hunter", "Khelo Jeeto", "Scan & Win"]),
+        image: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1080&q=80",
+        content: "<p>Welcome to Gold Hunter — the free Scan &amp; Win and arrow puzzle game app where you collect gold rewards every day with zero investment.</p><h2>Two Ways to Win Gold</h2><p>Use the Scan &amp; Win module on your phone to detect gold and grow your treasure, or clear arrow puzzle levels to collect gold rewards on every stage.</p><h2>Daily Streak and Cash Out</h2><p>Play daily to keep your streak bonus active, follow fair play reward rules, and cash out your gold as real money when you reach the withdrawal threshold.</p>"
       };
 
       await db.query(
-        `INSERT INTO blogs (title, subtitle, readTime, date, category, tags, image, content) 
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO blogs (title, subtitle, readTime, date, category, lang, tags, image, content) 
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           seedBlog.title,
           seedBlog.subtitle,
           seedBlog.readTime,
           seedBlog.date,
           seedBlog.category,
+          seedBlog.lang,
           seedBlog.tags,
           seedBlog.image,
           seedBlog.content

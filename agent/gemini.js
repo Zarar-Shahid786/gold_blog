@@ -48,8 +48,9 @@ async function generate({ apiKey, model, baseUrl, prompt, search = false, temper
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        const error = new Error(gatewayMessage(response.status, data));
+        const error = new Error(gatewayMessage(response.status, data, model));
         error.status = response.status;
+        error.fatal = response.status === 401 || response.status === 403;
         throw error;
       }
 
@@ -84,10 +85,12 @@ function readText(data) {
     .trim();
 }
 
-function gatewayMessage(status, data) {
-  if (status === 403) return "This key cannot use that model. Pick a model from the gateway whitelist.";
-  if (status === 429) return "This key has reached its monthly gateway budget.";
-  return data.error?.message || data.message || `Gateway HTTP ${status}`;
+function gatewayMessage(status, data, model) {
+  const detail = data.error?.message || data.message || `Gateway HTTP ${status}`;
+  if (status === 401) return `Invalid or deactivated GEMINI_API_KEY (${detail}).`;
+  if (status === 403) return `Model "${model}" cannot be used with this key (${detail}). Pick a model from the gateway whitelist.`;
+  if (status === 429) return `This key has reached its gateway budget (${detail}).`;
+  return detail;
 }
 
 export function parseJson(text) {
