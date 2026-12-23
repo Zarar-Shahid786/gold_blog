@@ -1,0 +1,9 @@
+# Runtime state — belongs to whichever machine is running, never to the repo.
+# Committing these would let a deploy overwrite the server's own record of what
+# it has already posted and already spent.
+agent/data/state.json
+agent/data/agent.lock
+
+# Local env copies
+.env.local
+.env.backup*

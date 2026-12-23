@@ -2,15 +2,15 @@ import { sleep } from "./http.js";
 
 const SYSTEM = "You are the editor of the Gold Hunter blog. When JSON is requested, return one JSON object and no other text.";
 
-export function createGemini({ apiKey, model, baseUrl }) {
+export function createGemini({ apiKey, model, baseUrl, budget = null }) {
   return {
     generate(options) {
-      return generate({ apiKey, model, baseUrl, ...options });
+      return generate({ apiKey, model, baseUrl, budget, ...options });
     }
   };
 }
 
-async function generate({ apiKey, model, baseUrl, prompt, search = false, temperature = 0.4, maxOutputTokens = 800, json = false }) {
+async function generate({ apiKey, model, baseUrl, budget, prompt, search = false, temperature = 0.4, maxOutputTokens = 800, json = false }) {
   const root = gatewayRoot(baseUrl);
   const url = search
     ? `${root}/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
@@ -34,8 +34,12 @@ async function generate({ apiKey, model, baseUrl, prompt, search = false, temper
       };
 
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
+      // Counted and written to disk before the request leaves, so a crash or a
+      // killed process can never hand the call back.
+      if (budget) await budget.reserve();
+
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -59,8 +63,10 @@ async function generate({ apiKey, model, baseUrl, prompt, search = false, temper
       return text;
     } catch (error) {
       lastError = error;
-      const retry = error.status === 503 || error.name === "TimeoutError";
-      if (!retry || attempt === 3) break;
+      // The cap is final: never retry past it, and never retry an auth or budget
+      // refusal, because a second request would cost the same and fail the same.
+      const retry = !error.capped && (error.status === 503 || error.name === "TimeoutError");
+      if (!retry || attempt === 2) break;
       await sleep(2000 * attempt);
     }
   }

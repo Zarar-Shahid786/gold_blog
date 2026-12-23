@@ -64,18 +64,30 @@ export const SUPPORTED_LANGUAGES = [
 export function loadConfig() {
   const port = process.env.PORT || 5000;
   const startHour = integer("POST_START_HOUR", 9, 0, 23);
-  const endHour = integer("POST_END_HOUR", 18, 0, 23);
+  const endHour = integer("POST_END_HOUR", 23, 0, 23);
   if (endHour < startHour) {
     throw new Error("POST_END_HOUR must be the same hour as POST_START_HOUR or later");
   }
 
+  // BLOGS_PER_DAY is per language. With the 8 languages below, 1 means 8 posts a day.
+  const blogsPerDay = integer("BLOGS_PER_DAY", 1, 1, 12);
+  const languages = SUPPORTED_LANGUAGES;
+
+  // One draft call per language, plus the daily keyword refresh and a little slack.
+  // Nothing the agent does can push past this number in a single day.
+  const defaultCap = blogsPerDay * languages.length + 4;
+
   return {
     apiBase: (process.env.AGENT_API_BASE || `http://127.0.0.1:${port}`).replace(/\/$/, ""),
     timezone: process.env.AGENT_TIMEZONE || "Asia/Karachi",
-    blogsPerDay: integer("BLOGS_PER_DAY", 2, 1, 12),
+    blogsPerDay,
     startHour,
     endHour,
-    languages: SUPPORTED_LANGUAGES,
+    languages,
+    maxApiCallsPerDay: integer("MAX_GEMINI_CALLS_PER_DAY", defaultCap, 1, 500),
+    // Set RUN_AGENT=false on any process that must serve the API without posting
+    // (a second instance, `npm run dev`, a one-off script).
+    runAgent: String(process.env.RUN_AGENT ?? "true").trim().toLowerCase() !== "false",
     apiKey: (process.env.GEMINI_API_KEY || "").trim(),
     geminiBaseUrl: (process.env.GEMINI_BASE_URL || "http://86.48.3.185:3001/v1").replace(/\/$/, ""),
     model: (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim()
@@ -124,6 +136,25 @@ export function daySlots(count, startHour) {
 export function slotIsDue(slot, clock) {
   const [hour, minute] = slot.split(":").map(Number);
   return clock.hour > hour || (clock.hour === hour && clock.minute >= minute);
+}
+
+/**
+ * The daily round may only start inside this window. The lower bound stops the
+ * agent posting the moment the server boots at 3am; the upper bound stops a late
+ * restart from starting a fresh round at midnight.
+ */
+export function withinPostingWindow(clock, startHour, endHour) {
+  return clock.hour >= startHour && clock.hour <= endHour;
+}
+
+/**
+ * A number that advances by one each calendar day, used to rotate the topic
+ * cluster, image and category so consecutive days do not look alike.
+ */
+export function dayIndex(day) {
+  const parsed = Date.parse(`${day}T00:00:00Z`);
+  if (Number.isNaN(parsed)) return 0;
+  return Math.floor(parsed / 86400000);
 }
 
 function clockLabel(totalMinutes) {

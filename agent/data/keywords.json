@@ -1,7 +1,7 @@
 {
-  "updatedOn": "2026-12-11",
+  "updatedOn": "2026-12-15",
   "searchVersion": 3,
-  "notes": "Users are actively seeking low-barrier, gamified reward experiences. The trend favors 'play-to-earn' mechanics that emphasize zero financial risk and daily engagement loops. SEO success relies on positioning the app as a fun, accessible hobby rather than a financial tool, focusing on puzzle-solving and reward-based retention strategies to drive organic installs.",
+  "notes": "Users are increasingly seeking low-barrier, gamified reward apps. Focusing on 'zero investment' and 'daily engagement' keywords captures high-intent traffic from casual gamers looking for safe, accessible prize-winning platforms without financial risk.",
   "keywords": [
     {
       "term": "khelo jeeto gold win prize guide",
@@ -194,6 +194,84 @@
       "cluster": "cashout",
       "reason": "Targets users concerned with the reliability and speed of reward redemption processes.",
       "addedOn": "2026-12-11"
+    },
+    {
+      "term": "khelo jeeto gold prize mobile app",
+      "cluster": "jeeto",
+      "reason": "Targets users searching for specific regional gaming apps to win rewards.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "win gold prizes playing fun games",
+      "cluster": "jeeto",
+      "reason": "Captures casual gamers looking for entertainment-based reward platforms.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "scan and win daily reward points",
+      "cluster": "scan",
+      "reason": "Appeals to users interested in interactive scanning mechanics for prizes.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "phone camera gold scanner prize app",
+      "cluster": "scan",
+      "reason": "Targets users searching for utility-based gamification features on their phones.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "arrow puzzle game for daily prizes",
+      "cluster": "puzzle",
+      "reason": "Directly addresses users looking for specific puzzle genres to earn rewards.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "daily streak bonus puzzle game rewards",
+      "cluster": "puzzle",
+      "reason": "Drives retention by targeting users seeking consistent daily engagement incentives.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "earn real money zero investment app",
+      "cluster": "cashout",
+      "reason": "High-volume search intent for risk-free earning opportunities on mobile.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "safe cash out methods for rewards",
+      "cluster": "cashout",
+      "reason": "Addresses user trust concerns regarding payout reliability and security.",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "term": "khelo jeeto gold win prize app",
+      "cluster": "jeeto",
+      "reason": "Targets users searching for specific regional gaming terminology to find our reward platform.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "term": "play games win gold prizes daily",
+      "cluster": "jeeto",
+      "reason": "Captures high-volume search intent for casual gaming that offers tangible rewards.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "term": "scan and win gold rewards online",
+      "cluster": "scan",
+      "reason": "Attracts users interested in interactive, real-world scanning mechanics for digital prizes.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "term": "phone camera gold scanner reward game",
+      "cluster": "scan",
+      "reason": "Targets curiosity-driven users searching for unique app features like scanning for points.",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "term": "safe cash out methods for games",
+      "cluster": "cashout",
+      "reason": "Builds trust by addressing the primary concern of users regarding the security of their earnings.",
+      "addedOn": "2026-12-15"
     }
   ]
 }
